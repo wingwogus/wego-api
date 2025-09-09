@@ -1,5 +1,6 @@
 package com.wego.wego_api.itinerary.entity;
 
+import com.wego.wego_api.common.util.BaseTimeEntity;
 import com.wego.wego_api.community.entity.CommunityPost;
 import com.wego.wego_api.expense.entity.Expense;
 import jakarta.persistence.*;
@@ -12,7 +13,7 @@ import java.util.List;
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class ItineraryItem {
+public class ItineraryItem extends BaseTimeEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

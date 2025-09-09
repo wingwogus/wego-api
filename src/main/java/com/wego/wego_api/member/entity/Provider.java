@@ -1,5 +1,5 @@
 package com.wego.wego_api.member.entity;
 
 public enum Provider {
-    LOCAL, KAKAO
+    LOCAL, GOOGLE, KAKAO
 }

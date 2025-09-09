@@ -30,6 +30,7 @@ public class TripMember {
     private Trip trip;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private TripRole role;
 
     @OneToMany(mappedBy = "payer", cascade = CascadeType.ALL)
