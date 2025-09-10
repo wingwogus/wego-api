@@ -86,7 +86,7 @@ public class AuthService {
 
     public void sendCodeToEmail(String toEmail) {
         checkDuplicatedEmail(toEmail);
-        String title = "RamenLog 이메일 인증 번호";
+        String title = "WeGo 이메일 인증 번호";
         String authCode = createCode();
         mailService.sendEmail(toEmail, title, authCode);
         // 이메일 인증 요청 시 인증 번호 Redis에 저장 ( key = "AuthCode " + Email / value = AuthCode )
