@@ -63,7 +63,7 @@ com.wego
 
 ### 데이터베이스 스키마 (ERD)
 
-```mermaid
+```
 erDiagram
     Member { Long memberId PK, String email, String nickname, Enum provider, boolean isFirstLogin }
     Trip { Long tripId PK, String title, Enum country }
