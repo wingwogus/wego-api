@@ -66,6 +66,7 @@ public record OAuthAttributes(
                 .role(Role.USER) // 기본 권한
                 .provider(Provider.KAKAO)
                 .providerId(providerId)
+                .isFirstLogin(true)
                 .build();
     }
 }

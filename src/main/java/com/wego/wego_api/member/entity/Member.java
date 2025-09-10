@@ -45,7 +45,7 @@ public class Member {
 
     @Setter
     @Column(nullable = false)
-    private boolean isFirstLogin = true;
+    private boolean isFirstLogin;
 
     @Builder.Default
     @OneToMany(mappedBy = "member", cascade = CascadeType.ALL, orphanRemoval = true)
