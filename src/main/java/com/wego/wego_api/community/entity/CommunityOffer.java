@@ -26,5 +26,8 @@ public class CommunityOffer {
 
     @Lob
     private String content;
-    // private Enum status;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private OfferStatus status;
 }

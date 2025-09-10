@@ -4,9 +4,6 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Getter
@@ -29,7 +26,4 @@ public class Place {
 
     @Column(precision = 10, scale = 7)
     private long longitude;
-
-    @OneToMany(mappedBy = "place")
-    private List<ItineraryItem> itineraryItems = new ArrayList<>();
 }
