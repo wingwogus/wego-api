@@ -3,6 +3,7 @@ package com.wego.wego_api.trip.entity;
 import com.wego.wego_api.common.util.BaseTimeEntity;
 import com.wego.wego_api.expense.entity.Expense;
 import com.wego.wego_api.itinerary.entity.Category;
+import com.wego.wego_api.itinerary.entity.WishlistItem;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;

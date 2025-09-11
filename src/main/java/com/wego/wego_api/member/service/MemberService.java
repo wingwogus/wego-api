@@ -1,5 +1,7 @@
 package com.wego.wego_api.member.service;
 
+import com.wego.wego_api.common.exception.BusinessException;
+import com.wego.wego_api.common.exception.ErrorCode;
 import com.wego.wego_api.common.util.security.SecurityUtil;
 import com.wego.wego_api.member.dto.MemberDto;
 import com.wego.wego_api.member.entity.Member;
@@ -17,7 +19,7 @@ public class MemberService {
 
     public MemberDto.Response getMemberInfo() {
         Member member = memberRepository.findById(SecurityUtil.getCurrentMemberId())
-                .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다."));
+                .orElseThrow(() -> new BusinessException(ErrorCode.MEMBER_NOT_FOUND));
 
         MemberDto.Response responseDto = MemberDto.Response.from(member);
 

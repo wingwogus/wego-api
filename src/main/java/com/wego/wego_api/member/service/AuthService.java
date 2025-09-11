@@ -1,5 +1,7 @@
 package com.wego.wego_api.member.service;
 
+import com.wego.wego_api.common.exception.BusinessException;
+import com.wego.wego_api.common.exception.ErrorCode;
 import com.wego.wego_api.common.util.jwt.JwtToken;
 import com.wego.wego_api.common.util.jwt.JwtTokenProvider;
 import com.wego.wego_api.common.util.service.MailService;
@@ -67,10 +69,10 @@ public class AuthService {
 
     public void signUp(MemberDto.SignUpRequest request) {
         String isSuccess = redisService.getValues(VERIFIED_EMAIL_PREFIX + request.email())
-                .orElseThrow(() -> new IllegalArgumentException("인증되지 않은 이메일입니다."));
+                .orElseThrow(() -> new BusinessException(ErrorCode.EMAIL_NOT_VERIFIED));
 
         if (!isSuccess.equals("true")) {
-            throw new IllegalArgumentException("인증되지 않은 이메일입니다.");
+            throw new BusinessException(ErrorCode.EMAIL_NOT_VERIFIED);
         }
 
         Member member = Member.builder()
@@ -97,7 +99,7 @@ public class AuthService {
     public void logout(String email) {
         Optional<String> refreshToken = redisService.getValues("RT:" + email);
         if (refreshToken.isEmpty()) {
-            throw new IllegalArgumentException("로그인되어 있지 않은 상태입니다");
+            throw new BusinessException(ErrorCode.ALREADY_LOGGED_OUT);
         }
 
         redisService.deleteValues("RT:" + email);
@@ -105,7 +107,7 @@ public class AuthService {
 
     public void checkDuplicatedNickname(MemberDto.VerifiedNicknameRequest request) {
         memberRepository.findByNickname(request.nickname())
-                .ifPresent(m -> {throw new IllegalArgumentException(request.nickname());});
+                .ifPresent(m -> {throw new BusinessException(ErrorCode.DUPLICATE_NICKNAME);});
     }
 
     public void verifiedCode(MemberDto.VerifiedRequest request) {
@@ -114,10 +116,10 @@ public class AuthService {
 
         this.checkDuplicatedEmail(email);
         String redisAuthCode = redisService.getValues(AUTH_CODE_PREFIX + email)
-                .orElseThrow(() -> new IllegalArgumentException("인증코드가 존재하지 않습니다. 다시 요청해주세요."));
+                .orElseThrow(() -> new BusinessException(ErrorCode.AUTH_CODE_NOT_FOUND));
 
         if (!redisAuthCode.equals(authCode)) {
-            throw new IllegalArgumentException("인증코드가 일치하지 않습니다.");
+            throw new BusinessException(ErrorCode.AUTH_CODE_MISMATCH);
         }
 
         redisService.setValues(VERIFIED_EMAIL_PREFIX + email, "true");
@@ -126,7 +128,7 @@ public class AuthService {
     private void checkDuplicatedEmail(String email) {
         Optional<Member> member = memberRepository.findByEmail(email);
         if (member.isPresent()) {
-            throw new IllegalArgumentException(email);
+            throw new BusinessException(ErrorCode.DUPLICATE_EMAIL);
         }
     }
 
@@ -140,7 +142,7 @@ public class AuthService {
             }
             return builder.toString();
         } catch (NoSuchAlgorithmException e) {
-            throw new IllegalArgumentException("코드 생성 오류 발생");
+            throw new BusinessException(ErrorCode.CODE_GENERATION_ERROR);
         }
     }
 }

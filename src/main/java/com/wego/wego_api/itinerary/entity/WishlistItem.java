@@ -1,6 +1,7 @@
-package com.wego.wego_api.trip.entity;
+package com.wego.wego_api.itinerary.entity;
 
-import com.wego.wego_api.itinerary.entity.Place;
+import com.wego.wego_api.trip.entity.Trip;
+import com.wego.wego_api.trip.entity.TripMember;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;

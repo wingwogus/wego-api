@@ -58,5 +58,4 @@ public class Member {
     @Builder.Default
     @OneToMany(mappedBy = "recipient", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Notification> notifications = new ArrayList<>();
-
 }

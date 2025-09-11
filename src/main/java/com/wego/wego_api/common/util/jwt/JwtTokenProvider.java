@@ -1,8 +1,10 @@
 package com.wego.wego_api.common.util.jwt;
 
-import com.wego.wego_api.common.util.service.RedisService;
+import com.wego.wego_api.common.exception.BusinessException;
+import com.wego.wego_api.common.exception.ErrorCode;
 import com.wego.wego_api.common.util.security.CustomUserDetails;
 import com.wego.wego_api.common.util.security.CustomUserDetailsService;
+import com.wego.wego_api.common.util.service.RedisService;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -144,14 +146,12 @@ public class JwtTokenProvider {
                     .setSigningKey(key)
                     .build()
                     .parseClaimsJws(token);
-        } catch (SecurityException | MalformedJwtException e) {
-            throw new IllegalArgumentException("인증되지 않은 토큰입니다.");
+        } catch (SecurityException | MalformedJwtException | IllegalArgumentException e) {
+            throw new BusinessException(ErrorCode.INVALID_TOKEN);
         } catch (ExpiredJwtException e) {
-            throw new IllegalArgumentException("만료된 토큰입니다.");
+            throw new BusinessException(ErrorCode.EXPIRED_TOKEN);
         } catch (UnsupportedJwtException e) {
-            throw new IllegalArgumentException("지원하지 않는 토큰입니다.");
-        } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("토큰의 내용이 비어있습니다.");
+            throw new BusinessException(ErrorCode.UNSUPPORTED_TOKEN);
         }
     }
 
