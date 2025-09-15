@@ -139,7 +139,7 @@ public class TripService {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(randomBytes);
     }
 
-    private static void validateTripOwner(Trip trip, Long currentMemberId) {
+    private void validateTripOwner(Trip trip, Long currentMemberId) {
         trip.getMembers().stream()
                 .filter(member ->
                         member.getMember().getId().equals(currentMemberId)
