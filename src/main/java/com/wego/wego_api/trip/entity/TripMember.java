@@ -5,16 +5,16 @@ import com.wego.wego_api.expense.entity.Expense;
 import com.wego.wego_api.expense.entity.ExpenseAssignment;
 import com.wego.wego_api.member.entity.Member;
 import jakarta.persistence.*;
-import lombok.AccessLevel;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Getter
+@Builder
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor
 public class TripMember {
 
     @Id
@@ -30,7 +30,6 @@ public class TripMember {
     @JoinColumn(name = "trip_id", nullable = false)
     private Trip trip;
 
-    @Column(nullable = true)
     private String guestNickname;
 
     @Enumerated(EnumType.STRING)
